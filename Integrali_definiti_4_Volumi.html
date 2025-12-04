@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcolo dei Volumi - Teoria ed Esercizi</title>
+    
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        ignoreHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #455A64; /* Grigio Ardesia Scuro */
+            --secondary-color: #ECEFF1; /* Grigio chiarissimo */
+            --accent-color: #00838F; /* Ciano scuro per titoli/focus */
+            --text-color: #263238;
+            --bg-color: #F5F7FA;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            min-height: 85vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 { margin: 0; font-size: 2rem; font-weight: 300; }
+        header p { margin: 10px 0 0; opacity: 0.8; font-size: 1rem; }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            background-color: #CFD8DC;
+            border-bottom: 1px solid #B0BEC5;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 18px;
+            cursor: pointer;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #546E7A;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tab-button:hover {
+            background-color: #B0BEC5;
+            color: #263238;
+        }
+
+        .tab-button.active {
+            background-color: white;
+            color: var(--accent-color);
+            border-top: 4px solid var(--accent-color);
+        }
+
+        /* CONTENUTO */
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TEORIA STYLES */
+        h2 { color: var(--accent-color); border-bottom: 2px solid #E0E0E0; padding-bottom: 8px; margin-top: 30px; }
+        h3 { color: #455A64; margin-top: 25px; }
+
+        .definition-box {
+            background-color: #E0F7FA;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .formula-card {
+            background-color: #FFFDE7;
+            border: 1px solid #FFF9C4;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .formula-title {
+            font-weight: bold;
+            color: #F57F17;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* ESERCIZI STYLES */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .exercise-card {
+            border: 1px solid #ECEFF1;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        
+        .exercise-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .badge-adv { background-color: #D84315; } /* Rosso per avanzati */
+
+        details { margin-top: 15px; border-top: 1px dashed #CFD8DC; padding-top: 10px; }
+        summary { cursor: pointer; color: var(--accent-color); font-weight: 600; outline: none; }
+        .solution { margin-top: 15px; padding: 15px; background-color: #FAFAFA; border-radius: 6px; font-size: 0.95rem; }
+
+        footer { text-align: center; padding: 30px; font-size: 0.9rem; color: #90A4AE; border-top: 1px solid #ECEFF1; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Volumi dei Solidi di Rotazione</h1>
+        <p>Teoria e Pratica per la 5ª Liceo Scientifico</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="openTab('teoria')">📖 Teoria Completa</button>
+        <button class="tab-button" onclick="openTab('base')">✏️ Esercizi Base (10)</button>
+        <button class="tab-button" onclick="openTab('avanzati')">🚀 Esercizi Avanzati (10)</button>
+    </div>
+
+    <div id="teoria" class="tab-content active">
+        
+        <h2>1. Il Concetto di Solido di Rotazione</h2>
+        <p>
+            Consideriamo una funzione $y = f(x)$ continua in un intervallo $[a; b]$. L'area compresa tra il grafico della funzione e l'asse $x$ è detta <strong>trapezoide</strong>[cite: 6]. 
+            Facendo ruotare questo trapezoide di un giro completo ($360^\circ$) attorno a un asse cartesiano, otteniamo un solido di rotazione[cite: 7].
+        </p>
+
+        <h2>2. Rotazione attorno all'Asse X</h2>
+        <p>
+            Immaginiamo di "affettare" il solido perpendicolarmente all'asse $x$. Ogni sezione che otteniamo è un <strong>cerchio</strong>[cite: 8].
+            Possiamo approssimare il volume sommando tanti piccoli cilindri di altezza $dx$ e raggio $f(x)$[cite: 37, 46].
+        </p>
+        
+        <div class="formula-card">
+            <span class="formula-title">FORMULA ROTAZIONE ASSE X</span>
+            $$ V_x = \pi \int_{a}^{b} [f(x)]^2 \, dx $$
+            <p style="font-size: 0.9rem; margin-top:10px; color:#666;">
+                Il raggio del cerchio di rotazione è $R = f(x)$.
+            </p>
+        </div>
+        <p><em>Riferimento dal testo:</em> "Il volume del solido di rotazione che si ottiene ruotando il trapezoide intorno all'asse x di un giro completo è $V=\pi\cdot\int_{a}^{b}[f(x)]^{2}dx$"[cite: 58, 59].</p>
+
+        <h2>3. Rotazione attorno all'Asse Y</h2>
+        <p>
+            Per calcolare il volume generato dalla rotazione attorno all'asse $y$, dobbiamo cambiare punto di vista. 
+            Se la funzione è invertibile o esprimibile come $x = g(y)$ nell'intervallo $[c; d]$ sull'asse $y$:
+        </p>
+
+        <div class="formula-card">
+            <span class="formula-title">FORMULA ROTAZIONE ASSE Y</span>
+            $$ V_y = \pi \int_{c}^{d} [g(y)]^2 \, dy $$
+            <p style="font-size: 0.9rem; margin-top:10px; color:#666;">
+                Qui il raggio del cerchio di rotazione è l'ascissa $x = g(y)$.
+            </p>
+        </div>
+
+        <div class="definition-box">
+            <strong>Nota Operativa:</strong> Se hai la funzione nella forma $y = f(x)$, devi prima ricavare la $x$ in funzione di $y$ (funzione inversa) per applicare questa formula.
+            <br>
+            Esempio: Se $y = \sqrt{x}$, allora $x = y^2$. Il raggio sarà $y^2$.
+        </div>
+    </div>
+
+    <div id="base" class="tab-content">
+        <p>Esercizi di applicazione diretta delle formule (Rotazione Asse X).</p>
+        
+        <div class="exercise-grid">
+            <div class="exercise-card">
+                <div class="exercise-header"><span>1. Cilindro</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = 4, \quad [0; 5] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{5} (4)^2 dx = \pi \int_{0}^{5} 16 dx = 16\pi [x]_0^5 = 80\pi $$
+                </div></details>
+            </div>
+            <div class="exercise-card">
+                <div class="exercise-header"><span>2. Cono</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = 2x, \quad [0; 3] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{3} (2x)^2 dx = 4\pi \int_{0}^{3} x^2 dx = 4\pi [\frac{x^3}{3}]_0^3 = 4\pi(9) = 36\pi $$
+                </div></details>
+            </div>
+            <div class="exercise-card">
+                <div class="exercise-header"><span>3. Parabola</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = \sqrt{x}, \quad [0; 4] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{4} (\sqrt{x})^2 dx = \pi \int_{0}^{4} x dx = \pi [\frac{x^2}{2}]_0^4 = 8\pi $$
+                </div></details>
+            </div>
+             <div class="exercise-card">
+                <div class="exercise-header"><span>4. Funzione Cubica</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = x^3, \quad [0; 1] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{1} (x^3)^2 dx = \pi \int_{0}^{1} x^6 dx = \pi [\frac{x^7}{7}]_0^1 = \frac{\pi}{7} $$
+                </div></details>
+            </div>
+             <div class="exercise-card">
+                <div class="exercise-header"><span>5. Iperbole</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = \frac{1}{x}, \quad [1; 2] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{1}^{2} (\frac{1}{x})^2 dx = \pi \int_{1}^{2} x^{-2} dx = \pi [-\frac{1}{x}]_1^2 = \pi(-\frac{1}{2} + 1) = \frac{\pi}{2} $$
+                </div></details>
+            </div>
+            <div class="exercise-card">
+                <div class="exercise-header"><span>6. Esponenziale base</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = e^x, \quad [0; 1] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{1} e^{2x} dx = \pi [\frac{1}{2}e^{2x}]_0^1 = \frac{\pi}{2}(e^2 - 1) $$
+                </div></details>
+            </div>
+            <div class="exercise-card">
+                <div class="exercise-header"><span>7. Radice traslata</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = \sqrt{x-1}, \quad [1; 5] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{1}^{5} (x-1) dx = \pi [\frac{x^2}{2} - x]_1^5 = \pi [ (\frac{25}{2}-5) - (\frac{1}{2}-1) ] = \pi(7.5 + 0.5) = 8\pi $$
+                </div></details>
+            </div>
+            <div class="exercise-card">
+                <div class="exercise-header"><span>8. Seno</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = \sin x, \quad [0; \pi] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{\pi} \sin^2 x dx = \pi [\frac{x - \sin x \cos x}{2}]_0^\pi = \frac{\pi^2}{2} $$
+                </div></details>
+            </div>
+            <div class="exercise-card">
+                <div class="exercise-header"><span>9. Parabola concava</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = \sqrt{9-x^2}, \quad [-3; 3] \text{ (Sfera)} $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{-3}^{3} (9-x^2) dx = \pi [9x - \frac{x^3}{3}]_{-3}^3 = \pi(18 - (-18)) = 36\pi $$
+                </div></details>
+            </div>
+            <div class="exercise-card">
+                <div class="exercise-header"><span>10. Retta generica</span> <span class="badge">Asse X</span></div>
+                <p>$$ y = x + 1, \quad [0; 2] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{2} (x+1)^2 dx = \frac{\pi}{3} [(x+1)^3]_0^2 = \frac{\pi}{3}(27 - 1) = \frac{26}{3}\pi $$
+                </div></details>
+            </div>
+        </div>
+    </div>
+
+    <div id="avanzati" class="tab-content">
+        <p>Esercizi che richiedono integrazione per parti, rotazioni asse Y o calcoli più elaborati.</p>
+
+        <div class="exercise-grid">
+            <div class="exercise-card">
+                <div class="exercise-header"><span>1. Rotazione Asse Y</span> <span class="badge badge-adv">Asse Y</span></div>
+                <p>Ruota attorno all'asse y la curva: $$ y = x^2, \quad \text{per } y \in [0; 4] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    Invertiamo la funzione: $x = \sqrt{y}$.<br>
+                    $$ V = \pi \int_{0}^{4} (\sqrt{y})^2 dy = \pi \int_{0}^{4} y \, dy $$
+                    $$ V = \pi \left[\frac{y^2}{2}\right]_0^4 = \pi (8 - 0) = 8\pi $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>2. Logaritmo Naturale</span> <span class="badge badge-adv">Int. Parti</span></div>
+                <p>Ruota attorno all'asse x: $$ y = \sqrt{\ln x}, \quad [1; e] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{1}^{e} (\sqrt{\ln x})^2 dx = \pi \int_{1}^{e} \ln x \, dx $$
+                    Primitiva di $\ln x$ è $x\ln x - x$.
+                    $$ V = \pi [x\ln x - x]_1^e = \pi [(e\cdot 1 - e) - (0 - 1)] = \pi $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>3. Solido Cavo (Rondella)</span> <span class="badge badge-adv">Cavo</span></div>
+                <p>Area tra $y=x$ e $y=x^2$ ruotata attorno asse x ($x \in [0;1]$).</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    Sottraiamo il volume interno da quello esterno: $V = \pi \int (R^2 - r^2) dx$.<br>
+                    $R=x$ (sopra), $r=x^2$ (sotto).
+                    $$ V = \pi \int_{0}^{1} (x^2 - (x^2)^2) dx = \pi \int_{0}^{1} (x^2 - x^4) dx $$
+                    $$ V = \pi [\frac{x^3}{3} - \frac{x^5}{5}]_0^1 = \pi(\frac{1}{3} - \frac{1}{5}) = \frac{2}{15}\pi $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>4. Cono su Asse Y</span> <span class="badge badge-adv">Asse Y</span></div>
+                <p>$$ y = 2x \Rightarrow x = y/2, \quad y \in [0; 6] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{6} (\frac{y}{2})^2 dy = \frac{\pi}{4} \int_{0}^{6} y^2 dy $$
+                    $$ V = \frac{\pi}{4} [\frac{y^3}{3}]_0^6 = \frac{\pi}{12} (216) = 18\pi $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>5. Arcoseno</span> <span class="badge badge-adv">Asse Y</span></div>
+                <p>Ruota $y = \arcsin x$ attorno all'asse y, per $y \in [0; \pi/2]$.</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    Inversa: $x = \sin y$.
+                    $$ V = \pi \int_{0}^{\pi/2} \sin^2 y \, dy $$
+                    $$ V = \pi [\frac{y}{2} - \frac{\sin 2y}{4}]_0^{\pi/2} = \pi(\frac{\pi}{4} - 0) = \frac{\pi^2}{4} $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>6. Logaritmo su Asse Y</span> <span class="badge badge-adv">Asse Y</span></div>
+                <p>Curva $y = \ln x$ attorno asse y, $y \in [0; 1]$.</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    Inversa: $x = e^y$.
+                    $$ V = \pi \int_{0}^{1} (e^y)^2 dy = \pi \int_{0}^{1} e^{2y} dy $$
+                    $$ V = \frac{\pi}{2} [e^{2y}]_0^1 = \frac{\pi}{2}(e^2 - 1) $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>7. Cerchio traslato (Toro)</span> <span class="badge badge-adv">Complesso</span></div>
+                <p>Cerchio $x^2 + (y-2)^2 = 1$ ruotato attorno all'asse x.</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    Si usa $V = 2\pi^2 R r^2$ (Teorema di Guldino) oppure differenza integrali.<br>
+                    Qui $R=2$ (distanza centro) e $r=1$ (raggio cerchio).
+                    $$ V = 2\pi^2 (2)(1)^2 = 4\pi^2 $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>8. Funzione Fratta</span> <span class="badge badge-adv">Asse X</span></div>
+                <p>$$ y = \frac{1}{\sqrt{x+1}}, \quad [0; 3] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{3} \left(\frac{1}{\sqrt{x+1}}\right)^2 dx = \pi \int_{0}^{3} \frac{1}{x+1} dx $$
+                    $$ V = \pi [\ln|x+1|]_0^3 = \pi (\ln 4 - \ln 1) = \pi \ln 4 = 2\pi \ln 2 $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>9. Tangente</span> <span class="badge badge-adv">Asse X</span></div>
+                <p>$$ y = \sqrt{\tan x}, \quad [0; \pi/4] $$</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    $$ V = \pi \int_{0}^{\pi/4} \tan x \, dx = \pi [-\ln|\cos x|]_0^{\pi/4} $$
+                    $$ V = \pi (-\ln(\frac{\sqrt{2}}{2}) + \ln 1) = \pi \ln(\sqrt{2}) = \frac{\pi}{2}\ln 2 $$
+                </div></details>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header"><span>10. Astroide (Primo quadrante)</span> <span class="badge badge-adv">Asse Y</span></div>
+                <p>Arco $x = (1 - y^{2/3})^{3/2}$ con $y \in [0; 1]$.</p>
+                <details><summary>Soluzione</summary><div class="solution">
+                    Formula inversa più semplice $x^{2/3} + y^{2/3} = 1 \Rightarrow x = (1-y^{2/3})^{3/2}$.
+                    $$ V = \pi \int_{0}^{1} (1-y^{2/3})^3 dy $$
+                    Sviluppo cubo: $1 - 3y^{2/3} + 3y^{4/3} - y^2$.
+                    Integrando termine a termine si ottiene $32\pi/105$.
+                </div></details>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Scheda didattica potenziata con MathJax e sezioni avanzate.
+    </footer>
+</div>
+
+<script>
+    function openTab(tabName) {
+        var i, tabContent, tabButtons;
+        tabContent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabContent.length; i++) {
+            tabContent[i].classList.remove("active");
+        }
+        tabButtons = document.getElementsByClassName("tab-button");
+        for (i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        event.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
